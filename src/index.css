@@ -1,0 +1,333 @@
+@import "tailwindcss";
+
+:root {
+  /* Light Mode — Warm Editorial Stone & Charcoal (inspired by therishithakor.com/home) */
+  --bg: #e8e4e0;
+  --bg-elevated: #f0ece9;
+  --surface: #ded8d4;
+  --surface-2: #d3cbc8;
+  --ink: #1a1818;
+  --muted: #857878;
+  --subtle: #9e9191;
+  --line: #d5cdca;
+  --line-strong: rgba(26, 24, 24, 0.22);
+  --accent: #6b5c5c;
+  --accent-2: #a4552c;
+  --accent-3: #7a8670;
+  --accent-gold: #c9a257;
+  --accent-soft: rgba(196, 176, 176, 0.24);
+  --chip-bg: rgba(242, 238, 235, 0.55);
+  --chip-bg-h: rgba(242, 238, 235, 0.9);
+  --btn-bg: #1a1818;
+  --btn-fg: #e8e4e0;
+  --panel: rgba(240, 236, 233, 0.82);
+  --scrim: rgba(26, 24, 24, 0.35);
+  --hero-grad: radial-gradient(120% 90% at 62% 30%, #eeeae6 0%, #e8e4e0 48%, #d8cdca 100%);
+  --wall: #dad4cf;
+  --wall-hi: #e4dfdb;
+  --casing: #f2efec;
+  --room-bg: #fbfaf8;
+  --font-sans: 'Onest', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light;
+}
+
+html[data-mode="dark"] {
+  /* Dark Mode — Warm Deep Charcoal (therishithakor.com/home dark tokens) */
+  --bg: #1a1818;
+  --bg-elevated: #221f1f;
+  --surface: #252121;
+  --surface-2: #302a2a;
+  --ink: #e8e4e0;
+  --muted: #a89b9b;
+  --subtle: #857878;
+  --line: rgba(196, 176, 176, 0.16);
+  --line-strong: rgba(196, 176, 176, 0.28);
+  --accent: #c4b0b0;
+  --accent-2: #d6b26e;
+  --accent-3: #8fbf7a;
+  --accent-gold: #d6b26e;
+  --accent-soft: rgba(196, 176, 176, 0.14);
+  --chip-bg: rgba(196, 176, 176, 0.06);
+  --chip-bg-h: rgba(196, 176, 176, 0.14);
+  --btn-bg: #e8e4e0;
+  --btn-fg: #1a1818;
+  --panel: rgba(34, 31, 31, 0.85);
+  --scrim: rgba(0, 0, 0, 0.6);
+  --hero-grad: radial-gradient(120% 90% at 62% 30%, #2d231f 0%, #1f1c1c 48%, #141212 100%);
+  --wall: #1f1c1c;
+  --wall-hi: #262222;
+  --casing: #3a3434;
+  --room-bg: #050505;
+  color-scheme: dark;
+}
+
+/* View Transitions crossfade on Pull Cord mode switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.glass-panel {
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--line);
+}
+
+.cal-perspective {
+  perspective: 900px;
+}
+
+/* ---------- Reference-inspired Arched Architectural Doors ---------- */
+.doors-wall {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, transparent 22%, transparent 78%, rgba(0, 0, 0, 0.06) 100%),
+    linear-gradient(180deg, var(--wall-hi) 0%, var(--wall) 55%);
+}
+
+.door-unit {
+  container-type: inline-size;
+  perspective: 1100px;
+}
+
+.door-casing {
+  position: relative;
+  border-radius: 50cqi 50cqi 0 0;
+  padding: 5.2cqi 5.2cqi 0;
+  background: var(--casing);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 18px 42px -18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+}
+
+.door-casing::after {
+  content: "";
+  position: absolute;
+  inset: 2.6cqi 2.6cqi 0;
+  border-radius: 47cqi 47cqi 0 0;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 0;
+  pointer-events: none;
+}
+
+html[data-mode="dark"] .door-casing::after {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.door-opening {
+  position: relative;
+  aspect-ratio: 1 / 1.88;
+  border-radius: 45cqi 45cqi 0 0;
+  background: var(--room-bg);
+  overflow: hidden;
+  box-shadow: inset 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.door-room-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  transition: opacity 0.55s ease;
+}
+
+.door-leaf {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 45cqi 45cqi 0 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.door-flute {
+  position: absolute;
+  left: 9cqi;
+  right: 9cqi;
+  top: 9cqi;
+  bottom: 9cqi;
+  border-radius: 36cqi 36cqi 2cqi 2cqi;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.07) 0 2px,
+    rgba(0, 0, 0, 0.12) 2px 7px
+  );
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.door-plate {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  transform: translate(-50%, -50%);
+  width: 68cqi;
+  padding: 3.4cqi 4cqi;
+  border-radius: 2.2cqi;
+  background: linear-gradient(145deg, #f3e0b5 0%, #c8a258 55%, #8a682a 100%);
+  color: #1a1206;
+  text-align: center;
+  font-size: 5.5cqi;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.door-handle {
+  position: absolute;
+  right: 8cqi;
+  top: 59%;
+  width: 8.5cqi;
+  height: 8.5cqi;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 32%, #fff2c6, #c9a257 52%, #6d4f1d 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.door-handle::after {
+  content: "";
+  position: absolute;
+  right: 3.5cqi;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 11cqi;
+  height: 2.6cqi;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #fff5d6, #c49b4f 60%, #715221);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.door-sill-light {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -10px;
+  height: 18px;
+  border-radius: 9999px;
+  filter: blur(10px);
+  opacity: 0.45;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+
+.door-unit:hover .door-leaf,
+.door-unit:focus-within .door-leaf,
+.door-unit.is-active .door-leaf {
+  transform: rotateY(-34deg);
+}
+
+.door-unit:hover .door-room-glow,
+.door-unit:focus-within .door-room-glow,
+.door-unit.is-active .door-room-glow {
+  opacity: 0.95;
+}
+
+.door-unit:hover .door-sill-light,
+.door-unit:focus-within .door-sill-light,
+.door-unit.is-active .door-sill-light {
+  opacity: 0.9;
+  transform: scaleX(1.15);
+}
+
+/* ---------- Story Section (My Story orange/amber ambient glow + textures) ---------- */
+.story-backdrop {
+  background-color: #f4f1ee;
+  background-image:
+    repeating-linear-gradient(42deg, rgba(26, 24, 24, 0.024) 0 1px, transparent 1px 12px),
+    linear-gradient(176deg, #fbf9f7 0%, #f7f4f1 54%, #f3efeb 100%);
+  border-top: 1px solid rgba(26, 24, 24, 0.1);
+  box-shadow: inset 0 1.75rem 2.25rem -1.75rem rgba(26, 24, 24, 0.14);
+}
+
+html[data-mode="dark"] .story-backdrop {
+  background-color: #171515;
+  background-image: radial-gradient(rgba(232, 228, 224, 0.06) 1px, transparent 1.4px);
+  background-size: 1.6rem 1.6rem;
+  background-position: center top;
+  border-top-color: rgba(232, 228, 224, 0.08);
+  box-shadow: inset 0 1.75rem 2.25rem -1.75rem rgba(0, 0, 0, 0.65);
+}
+
+.story-amb-wash {
+  opacity: 1;
+}
+
+html[data-mode="light"] .story-amb-wash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    54% 66% at 50% 50%,
+    rgba(252, 250, 248, 0.86) 0%,
+    rgba(252, 250, 248, 0.52) 48%,
+    transparent 82%
+  );
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Print stylesheet for Resume Modal */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible !important;
+  }
+  #printable-resume {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    padding: 24px !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
