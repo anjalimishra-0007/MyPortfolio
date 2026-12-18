@@ -70,6 +70,33 @@ export const PROFILE = {
 
 export const FEATURED_PROJECTS = [
   {
+    id: 'personapulse-ai',
+    title: 'PersonaPulse — AI Pre-Launch Behavior Simulator',
+    category: 'AI & ML',
+    origin: 'Original Project',
+    year: 'Dec 2026',
+    shortDescription:
+      'AI focus-group and user-behavior simulation workbench inspired by Vectorial (Seed Oct 2026). Synthesizes diverse target user cohorts, stress-tests Variant A vs. B positioning, pinpoints funnel drop-offs, and supports live 1-on-1 synthetic user interviews.',
+    architectureSummary:
+      'Built on Next.js 16 (App Router), TypeScript, and Tailwind CSS with a 3-stage structured Google Gemini pipeline (cohort synthesis, calibrated A/B simulation with retry/model fallback, and in-character persona interviews) backed by a dual PostgreSQL/SQLite persistence layer.',
+    technologies: ['Next.js 16', 'TypeScript', 'Tailwind CSS', 'Google Gemini', 'SQLite / PostgreSQL', 'Vercel'],
+    keyFeatures: [
+      '3-stage Gemini AI pipeline synthesizing cohorts with skepticism & budget profiles',
+      'Side-by-side Variant A vs. B conversion scoring and funnel drop-off analytics',
+      'Persistent 1-on-1 synthetic user interviews grounded in persona memory',
+      '1-click Indian startup presets and downloadable Markdown simulation reports',
+    ],
+    githubUrl: 'https://github.com/anjalimishra-0007/WEB_ASS-8',
+    liveUrl: 'https://web-ass-8.vercel.app/',
+    screenshotUrl: null,
+    accent: '#4f46e5',
+    metrics: [
+      { label: 'AI Pipeline', value: '3-Stage Gemini' },
+      { label: 'Inspired By', value: 'Vectorial ($3M)' },
+      { label: 'Status', value: 'Live on Vercel' },
+    ],
+  },
+  {
     id: 'hr-policy-rag',
     title: 'HR Policy Assistant (RAG System)',
     category: 'AI & ML',
