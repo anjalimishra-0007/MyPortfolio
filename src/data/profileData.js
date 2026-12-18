@@ -88,7 +88,8 @@ export const FEATURED_PROJECTS = [
     ],
     githubUrl: 'https://github.com/anjalimishra-0007/WEB_ASS-8',
     liveUrl: 'https://web-ass-8.vercel.app/',
-    screenshotUrl: null,
+    screenshotUrl:
+      'https://raw.githubusercontent.com/anjalimishra-0007/WEB_ASS-8/main/public/screenshots/dashboard-finsaathi.jpg',
     accent: '#4f46e5',
     metrics: [
       { label: 'AI Pipeline', value: '3-Stage Gemini' },
